@@ -1,0 +1,63 @@
+mysql> SELECT emp_id, emp_name, salary
+    -> FROM employees
+    -> WHERE salary > (
+    ->     SELECT AVG(salary)
+    ->     FROM employees
+    -> );
++--------+---------------+----------+
+| emp_id | emp_name      | salary   |
++--------+---------------+----------+
+|    102 | Emily Taylor  | 55000.00 |
+|    103 | Daniel Smith  | 60000.00 |
+|    105 | Michael Davis | 65000.00 |
++--------+---------------+----------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT emp_id, emp_name, dept_id
+    -> FROM employees
+    -> WHERE dept_id IN (
+    ->     SELECT dept_id
+    ->     FROM departments
+    ->     WHERE dept_name IN ('Sales', 'HR')
+    -> );
++--------+--------------+---------+
+| emp_id | emp_name     | dept_id |
++--------+--------------+---------+
+|    101 | James Wilson |       1 |
++--------+--------------+---------+
+1 row in set (0.00 sec)
+
+mysql> SELECT emp_id, emp_name, salary
+    -> FROM employees
+    -> WHERE salary = (
+    ->     SELECT MAX(salary)
+    ->     FROM employees
+    -> );
++--------+---------------+----------+
+| emp_id | emp_name      | salary   |
++--------+---------------+----------+
+|    105 | Michael Davis | 65000.00 |
++--------+---------------+----------+
+1 row in set (0.00 sec)
+
+mysql> CREATE VIEW employee_report AS
+    -> SELECT
+    ->     e.emp_name AS Name,
+    ->     d.dept_name AS Department,
+    ->     e.salary AS Salary
+    -> FROM employees e
+    -> LEFT JOIN departments d
+    -> ON e.dept_id = d.dept_id;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SELECT *
+    -> FROM employee_report
+    -> WHERE Salary > 50000;
++---------------+------------+----------+
+| Name          | Department | Salary   |
++---------------+------------+----------+
+| Emily Taylor  | Finance    | 55000.00 |
+| Daniel Smith  | IT         | 60000.00 |
+| Michael Davis | IT         | 65000.00 |
++---------------+------------+----------+
+3 rows in set (0.00 sec)

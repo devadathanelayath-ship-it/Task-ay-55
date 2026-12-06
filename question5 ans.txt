@@ -1,0 +1,80 @@
+mysql> SELECT CONCAT('Employee: ', emp_name) AS full_name
+    -> FROM employees;
++-------------------------+
+| full_name               |
++-------------------------+
+| Employee: James Wilson  |
+| Employee: Emily Taylor  |
+| Employee: Daniel Smith  |
+| Employee: Sophia Brown  |
+| Employee: Michael Davis |
+| Employee: Olivia Martin |
++-------------------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->     emp_name,
+    ->     salary,
+    ->     ROUND(salary) AS rounded_salary
+    -> FROM employees;
++---------------+----------+----------------+
+| emp_name      | salary   | rounded_salary |
++---------------+----------+----------------+
+| James Wilson  | 45000.00 |          45000 |
+| Emily Taylor  | 55000.00 |          55000 |
+| Daniel Smith  | 60000.00 |          60000 |
+| Sophia Brown  | 40000.00 |          40000 |
+| Michael Davis | 65000.00 |          65000 |
+| Olivia Martin | 42000.00 |          42000 |
++---------------+----------+----------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->     emp_name,
+    ->     salary,
+    ->     ABS(salary) AS absolute_salary
+    -> FROM employees;
++---------------+----------+-----------------+
+| emp_name      | salary   | absolute_salary |
++---------------+----------+-----------------+
+| James Wilson  | 45000.00 |        45000.00 |
+| Emily Taylor  | 55000.00 |        55000.00 |
+| Daniel Smith  | 60000.00 |        60000.00 |
+| Sophia Brown  | 40000.00 |        40000.00 |
+| Michael Davis | 65000.00 |        65000.00 |
+| Olivia Martin | 42000.00 |        42000.00 |
++---------------+----------+-----------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->     emp_name,
+    ->     join_date,
+    ->     DATEDIFF(CURDATE(), join_date) AS experience_days
+    -> FROM employees;
++---------------+------------+-----------------+
+| emp_name      | join_date  | experience_days |
++---------------+------------+-----------------+
+| James Wilson  | 2024-01-15 |            1056 |
+| Emily Taylor  | 2023-05-20 |            1296 |
+| Daniel Smith  | 2022-08-10 |            1579 |
+| Sophia Brown  | 2024-03-12 |             999 |
+| Michael Davis | 2021-11-05 |            1857 |
+| Olivia Martin | 2023-07-18 |            1237 |
++---------------+------------+-----------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->     emp_name,
+    ->     LEFT(SUBSTRING_INDEX(emp_name, ' ', -1), 3) AS first_3_letters
+    -> FROM employees;
++---------------+-----------------+
+| emp_name      | first_3_letters |
++---------------+-----------------+
+| James Wilson  | Wil             |
+| Emily Taylor  | Tay             |
+| Daniel Smith  | Smi             |
+| Sophia Brown  | Bro             |
+| Michael Davis | Dav             |
+| Olivia Martin | Mar             |
++---------------+-----------------+
+6 rows in set (0.00 sec)

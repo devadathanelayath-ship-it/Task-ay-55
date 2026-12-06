@@ -1,0 +1,63 @@
+mysql> select * from sales;
++----------+-------------+------------+----------+----------+-----------+
+| order_id | customer_id | product    | quantity | amount   | region    |
++----------+-------------+------------+----------+----------+-----------+
+|      101 | C04         | Laptop     |        2 | 45000.00 | Northeast |
+|      102 | C05         | Smartphone |        3 | 21000.00 | West      |
+|      103 | C06         | Headphones |        5 | 15000.00 | South     |
+|      104 | C07         | Tablet     |        2 | 12000.00 | Midwest   |
+|      105 | C08         | Monitor    |        4 | 55000.00 | Northeast |
+|      106 | C09         | Keyboard   |        6 | 18000.00 | South     |
+|      107 | C10         | Mouse      |       10 | 14000.00 | West      |
+|      108 | C04         | Laptop     |        1 | 30000.00 | Northeast |
+|      109 | C05         | Smartphone |        2 | 22000.00 | South     |
+|      110 | C06         | Monitor    |        3 | 14000.00 | Midwest   |
++----------+-------------+------------+----------+----------+-----------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->     region,
+    ->     SUM(amount) AS total_sales
+    -> FROM sales
+    -> GROUP BY region;
++-----------+-------------+
+| region    | total_sales |
++-----------+-------------+
+| Northeast |   130000.00 |
+| West      |    35000.00 |
+| South     |    55000.00 |
+| Midwest   |    26000.00 |
++-----------+-------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->     region,
+    ->     SUM(amount) AS total_sales
+    -> FROM sales
+    -> GROUP BY region
+    -> HAVING SUM(amount) > 100000;
++-----------+-------------+
+| region    | total_sales |
++-----------+-------------+
+| Northeast |   130000.00 |
++-----------+-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT
+    ->     product,
+    ->     AVG(amount) AS average_sales
+    -> FROM sales
+    -> GROUP BY product
+    -> HAVING AVG(amount) > 10000;
++------------+---------------+
+| product    | average_sales |
++------------+---------------+
+| Laptop     |  37500.000000 |
+| Smartphone |  21500.000000 |
+| Headphones |  15000.000000 |
+| Tablet     |  12000.000000 |
+| Monitor    |  34500.000000 |
+| Keyboard   |  18000.000000 |
+| Mouse      |  14000.000000 |
++------------+---------------+
+7 rows in set (0.00 sec)

@@ -1,0 +1,62 @@
+mysql> select * from orders;
++---------+------------+
+| OrderID | CustomerID |
++---------+------------+
+|     101 | C01        |
+|     103 | C01        |
+|     102 | C02        |
+|     105 | C02        |
+|     104 | C03        |
++---------+------------+
+5 rows in set (0.00 sec)
+
+mysql> ALTER TABLE orders
+    -> ADD COLUMN order_amount DECIMAL(10,2);
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> UPDATE orders
+    -> SET order_amount = CASE OrderID
+    ->     WHEN 101 THEN 3500
+    ->     WHEN 103 THEN 4500
+    ->     WHEN 102 THEN 5500
+    ->     WHEN 105 THEN 2800
+    ->     WHEN 104 THEN 6200
+    -> END;
+Query OK, 5 rows affected (0.00 sec)
+Rows matched: 5  Changed: 5  Warnings: 0
+
+mysql> SELECT
+    ->     c.CustomerName,
+    ->     o.OrderID,
+    ->     o.order_amount
+    -> FROM customers c
+    -> INNER JOIN orders o
+    -> ON c.CustomerID = o.CustomerID;
++--------------+---------+--------------+
+| CustomerName | OrderID | order_amount |
++--------------+---------+--------------+
+| Arun         |     101 |      3500.00 |
+| Anu          |     102 |      5500.00 |
+| Arun         |     103 |      4500.00 |
+| Rahul        |     104 |      6200.00 |
+| Anu          |     105 |      2800.00 |
++--------------+---------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->     c.CustomerName,
+    ->     o.OrderID,
+    ->     o.order_amount
+    -> FROM customers c
+    -> INNER JOIN orders o
+    -> ON c.CustomerID = o.CustomerID
+    -> WHERE o.order_amount > 4000;
++--------------+---------+--------------+
+| CustomerName | OrderID | order_amount |
++--------------+---------+--------------+
+| Anu          |     102 |      5500.00 |
+| Arun         |     103 |      4500.00 |
+| Rahul        |     104 |      6200.00 |
++--------------+---------+--------------+
+3 rows in set (0.00 sec)
